@@ -2,7 +2,11 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-px.defaults.color_discrete_sequence = ["#0E7C66", "#8FC1A9", "#F2C14E", "#3E7CB1"]
+WARNA = ["#2563EB", "#F97316", "#16A34A", "#9333EA", "#E11D48", "#0891B2", "#CA8A04", "#DB2777",
+         "#65A30D", "#4F46E5", "#0D9488", "#EA580C", "#7C3AED", "#0284C7", "#BE185D"]
+px.defaults.color_discrete_sequence = WARNA
+WARNA_JENJANG = dict(zip(["SD", "SMP", "SMA", "SMK", "SLB", "SDLB", "SMPLB", "SMLB"], WARNA))
+WARNA_STATUS = {"Negeri": "#2563EB", "Swasta": "#F97316"}
 st.set_page_config(page_title="Potret Pendidikan Indonesia", layout="wide")
 st.title("Potret Pendidikan Indonesia")
 st.caption("Dashboard eksplorasi data sekolah Indonesia. Sumber: Kaggle School Dataset IDN (greegtitan), "
@@ -57,18 +61,20 @@ def tampil(tab, fig, tinggi=500, margin=40):
     fig.update_layout(height=tinggi, margin=dict(l=margin, r=30, t=50, b=40), separators=",.")
     tab.plotly_chart(fig, width="stretch")
 prov15 = jumlah("propinsi").head(15).sort_values().reset_index()
-fig = px.bar(prov15, x="jumlah_sekolah", y="propinsi", orientation="h", labels=label,
+fig = px.bar(prov15, x="jumlah_sekolah", y="propinsi", orientation="h", labels=label, color="propinsi",
              title="15 Provinsi Sekolah Terbanyak", text=prov15.jumlah_sekolah.map(angka))
 fig.update_traces(textposition="inside", insidetextanchor="end")
+fig.update_layout(showlegend=False)
 tampil(tab1, fig, 560, 170)
 per_jenjang = jumlah("jenjang").reindex(JENJANG).dropna().reset_index()
-fig = px.bar(per_jenjang, x="jenjang", y="jumlah_sekolah", labels=label,
+fig = px.bar(per_jenjang, x="jenjang", y="jumlah_sekolah", labels=label, color="jenjang", color_discrete_map=WARNA_JENJANG,
              title="Sekolah per Jenjang", text=per_jenjang.jumlah_sekolah.map(angka))
 fig.update_traces(textposition="outside")
+fig.update_layout(showlegend=False)
 tampil(tab2, fig)
 per_status = jumlah("status").reset_index()
 fig = px.pie(per_status, names="status", values="jumlah_sekolah", title="Negeri vs Swasta", labels=label, hole=0.45,
-             color_discrete_sequence=["#0E7C66", "#8FC1A9"])
+             color="status", color_discrete_map=WARNA_STATUS)
 fig.update_traces(text=[desimal(n / total * 100) + "%" if total else "" for n in per_status.jumlah_sekolah],
                   textinfo="text")
 tampil(tab3, fig)
@@ -79,7 +85,7 @@ titik = (data[data.lintang.between(-11, 6) & data.bujur.between(95, 141)]
          .groupby(["propinsi", "kabupaten_kota"], as_index=False)[["lintang", "bujur"]].median())
 peta = (hasil.groupby(["propinsi", "kabupaten_kota"], as_index=False).jumlah_sekolah.sum()
         .merge(titik, on=["propinsi", "kabupaten_kota"], how="left").dropna(subset=["lintang", "bujur"]))
-fig = px.scatter_map(peta, lat="lintang", lon="bujur", size="jumlah_sekolah", size_max=24, opacity=0.75,
+fig = px.scatter_map(peta, lat="lintang", lon="bujur", size="jumlah_sekolah", color="jumlah_sekolah", color_continuous_scale="Turbo", size_max=24, opacity=0.8,
                      hover_name="kabupaten_kota", center={"lat": -2.5, "lon": 118}, zoom=4, height=640,
                      hover_data={"propinsi": True, "jumlah_sekolah": ":,", "lintang": False, "bujur": False},
                      labels={"propinsi": "Provinsi", "jumlah_sekolah": "Total sekolah"},
@@ -89,14 +95,15 @@ tab4.plotly_chart(fig, width="stretch")
 # Ketimpangan (BPS)
 def bar_provinsi(df, kolom, judul, nama, tinggi):
     df = df.sort_values(kolom)
-    fig = px.bar(df, x=kolom, y="provinsi", orientation="h", title=judul, text=df[kolom].map(desimal),
+    fig = px.bar(df, x=kolom, y="provinsi", orientation="h", title=judul, text=df[kolom].map(desimal), color="provinsi",
                  labels={kolom: nama, "provinsi": "Provinsi"})
     fig.update_layout(height=tinggi, margin=dict(l=190, r=70, t=50, b=40), separators=",.",
-                      yaxis=dict(tickmode="linear", dtick=1))
+                      yaxis=dict(tickmode="linear", dtick=1), showlegend=False)
     fig.update_traces(textposition="outside")
     st.plotly_chart(fig, width="stretch")
 def garis(df, x, y, judul, nama_x, nama_y):
     fig = px.line(df, x=x, y=y, markers=True, title=judul, labels={x: nama_x, y: nama_y})
+    fig.update_traces(line=dict(color="#2563EB", width=3), marker=dict(size=11, color=WARNA[:len(df)], line=dict(color="white", width=1)))
     fig.update_layout(height=420, margin=dict(l=60, r=30, t=50, b=40), separators=",.")
     if x == "tahun":
         fig.update_xaxes(dtick=1, tickformat="d")
@@ -126,7 +133,7 @@ with tab6:
     pilihan = [kolom_a.selectbox("Provinsi A", semua_provinsi, index=semua_provinsi.index("Jawa Barat")),
                kolom_b.selectbox("Provinsi B", semua_provinsi, index=semua_provinsi.index("Jawa Tengah"))]
     banding = data[data.propinsi.isin(pilihan)].groupby(["propinsi", "jenjang"]).jumlah_sekolah.sum().reset_index()
-    fig = px.bar(banding, x="jenjang", y="jumlah_sekolah", color="propinsi", barmode="group", labels=label,
+    fig = px.bar(banding, x="jenjang", y="jumlah_sekolah", color="propinsi", barmode="group", labels=label, color_discrete_sequence=["#2563EB", "#F97316"],
                  title="Jumlah sekolah per jenjang", category_orders={"jenjang": JENJANG})
     fig.update_layout(height=500, margin=dict(l=60, r=30, t=50, b=40), separators=",.", bargap=0.35, bargroupgap=0.1)
     st.plotly_chart(fig, width="stretch")
