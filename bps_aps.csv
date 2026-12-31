@@ -1,0 +1,409 @@
+provinsi,tahun,kelompok_umur,aps
+Aceh,2021,7-12,99.67
+Sumatera Utara,2021,7-12,99.32
+Sumatera Barat,2021,7-12,99.61
+Riau,2021,7-12,99.65
+Jambi,2021,7-12,99.66
+Sumatera Selatan,2021,7-12,99.65
+Bengkulu,2021,7-12,99.76
+Lampung,2021,7-12,99.53
+Kepulauan BANGKA BELITUNG,2021,7-12,99.47
+Kepulauan RIAU,2021,7-12,99.62
+DKI Jakarta,2021,7-12,99.53
+Jawa Barat,2021,7-12,99.5
+Jawa Tengah,2021,7-12,99.66
+DI Yogyakarta,2021,7-12,99.7
+Jawa Timur,2021,7-12,99.4
+Banten,2021,7-12,99.45
+Bali,2021,7-12,99.7
+Nusa Tenggara Barat,2021,7-12,99.52
+Nusa Tenggara Timur,2021,7-12,98.42
+Kalimantan Barat,2021,7-12,98.64
+Kalimantan Tengah,2021,7-12,99.55
+Kalimantan Selatan,2021,7-12,99.38
+Kalimantan Timur,2021,7-12,99.6
+Kalimantan Utara,2021,7-12,98.67
+Sulawesi Utara,2021,7-12,99.37
+Sulawesi Tengah,2021,7-12,98.5
+Sulawesi Selatan,2021,7-12,99.29
+Sulawesi Tenggara,2021,7-12,99.16
+Gorontalo,2021,7-12,99.02
+Sulawesi Barat,2021,7-12,98.19
+Maluku,2021,7-12,99.52
+Maluku Utara,2021,7-12,98.84
+Papua Barat,2021,7-12,98.08
+Papua,2021,7-12,83.43
+Aceh,2021,13-15,98.42
+Sumatera Utara,2021,13-15,96.99
+Sumatera Barat,2021,13-15,96.63
+Riau,2021,13-15,95.66
+Jambi,2021,13-15,96.39
+Sumatera Selatan,2021,13-15,94.85
+Bengkulu,2021,13-15,97.49
+Lampung,2021,13-15,95.58
+Kepulauan BANGKA BELITUNG,2021,13-15,93.17
+Kepulauan RIAU,2021,13-15,98.85
+DKI Jakarta,2021,13-15,98.68
+Jawa Barat,2021,13-15,95.09
+Jawa Tengah,2021,13-15,96.84
+DI Yogyakarta,2021,13-15,99.43
+Jawa Timur,2021,13-15,97.76
+Banten,2021,13-15,96.77
+Bali,2021,13-15,98.22
+Nusa Tenggara Barat,2021,13-15,98.34
+Nusa Tenggara Timur,2021,13-15,95.32
+Kalimantan Barat,2021,13-15,93.14
+Kalimantan Tengah,2021,13-15,95.21
+Kalimantan Selatan,2021,13-15,93.5
+Kalimantan Timur,2021,13-15,98.9
+Kalimantan Utara,2021,13-15,96.51
+Sulawesi Utara,2021,13-15,95.41
+Sulawesi Tengah,2021,13-15,93.32
+Sulawesi Selatan,2021,13-15,93.55
+Sulawesi Tenggara,2021,13-15,95.06
+Gorontalo,2021,13-15,92.05
+Sulawesi Barat,2021,13-15,90.12
+Maluku,2021,13-15,97.65
+Maluku Utara,2021,13-15,97
+Papua Barat,2021,13-15,96.85
+Papua,2021,13-15,80.02
+Aceh,2021,16-18,83.28
+Sumatera Utara,2021,16-18,78.66
+Sumatera Barat,2021,16-18,84.07
+Riau,2021,16-18,77.81
+Jambi,2021,16-18,72.5
+Sumatera Selatan,2021,16-18,71.53
+Bengkulu,2021,16-18,79.75
+Lampung,2021,16-18,71.72
+Kepulauan BANGKA BELITUNG,2021,16-18,68.15
+Kepulauan RIAU,2021,16-18,84.4
+DKI Jakarta,2021,16-18,72.32
+Jawa Barat,2021,16-18,67.8
+Jawa Tengah,2021,16-18,70.79
+DI Yogyakarta,2021,16-18,89.63
+Jawa Timur,2021,16-18,74.14
+Banten,2021,16-18,68.94
+Bali,2021,16-18,83.96
+Nusa Tenggara Barat,2021,16-18,77.49
+Nusa Tenggara Timur,2021,16-18,75.77
+Kalimantan Barat,2021,16-18,69.38
+Kalimantan Tengah,2021,16-18,66.7
+Kalimantan Selatan,2021,16-18,69.31
+Kalimantan Timur,2021,16-18,82.01
+Kalimantan Utara,2021,16-18,76.5
+Sulawesi Utara,2021,16-18,73.86
+Sulawesi Tengah,2021,16-18,76.32
+Sulawesi Selatan,2021,16-18,71.21
+Sulawesi Tenggara,2021,16-18,75.02
+Gorontalo,2021,16-18,71.3
+Sulawesi Barat,2021,16-18,71.22
+Maluku,2021,16-18,79.68
+Maluku Utara,2021,16-18,77.01
+Papua Barat,2021,16-18,81.21
+Papua,2021,16-18,63.98
+Aceh,2021,19-24,32.61
+Sumatera Utara,2021,19-24,27.05
+Sumatera Barat,2021,19-24,36.41
+Riau,2021,19-24,28.79
+Jambi,2021,19-24,24.14
+Sumatera Selatan,2021,19-24,18.81
+Bengkulu,2021,19-24,30.46
+Lampung,2021,19-24,21.17
+Kepulauan BANGKA BELITUNG,2021,19-24,18.02
+Kepulauan RIAU,2021,19-24,19.83
+DKI Jakarta,2021,19-24,24.92
+Jawa Barat,2021,19-24,23.51
+Jawa Tengah,2021,19-24,23.55
+DI Yogyakarta,2021,19-24,51.41
+Jawa Timur,2021,19-24,26.27
+Banten,2021,19-24,21.59
+Bali,2021,19-24,28.95
+Nusa Tenggara Barat,2021,19-24,26.22
+Nusa Tenggara Timur,2021,19-24,30.54
+Kalimantan Barat,2021,19-24,24.57
+Kalimantan Tengah,2021,19-24,24.47
+Kalimantan Selatan,2021,19-24,24.7
+Kalimantan Timur,2021,19-24,29.86
+Kalimantan Utara,2021,19-24,25.02
+Sulawesi Utara,2021,19-24,23.67
+Sulawesi Tengah,2021,19-24,28.22
+Sulawesi Selatan,2021,19-24,35.08
+Sulawesi Tenggara,2021,19-24,31.97
+Gorontalo,2021,19-24,31.66
+Sulawesi Barat,2021,19-24,23.8
+Maluku,2021,19-24,39.03
+Maluku Utara,2021,19-24,31.23
+Papua Barat,2021,19-24,30.92
+Papua,2021,19-24,22.9
+Aceh,2022,7-12,99.44
+Sumatera Utara,2022,7-12,99.5
+Sumatera Barat,2022,7-12,99.55
+Riau,2022,7-12,99.61
+Jambi,2022,7-12,99.33
+Sumatera Selatan,2022,7-12,99.38
+Bengkulu,2022,7-12,99.49
+Lampung,2022,7-12,99.56
+Kepulauan BANGKA BELITUNG,2022,7-12,99.41
+Kepulauan RIAU,2022,7-12,99.28
+DKI Jakarta,2022,7-12,99.44
+Jawa Barat,2022,7-12,99.39
+Jawa Tengah,2022,7-12,99.58
+DI Yogyakarta,2022,7-12,99.59
+Jawa Timur,2022,7-12,99.14
+Banten,2022,7-12,99.33
+Bali,2022,7-12,99.55
+Nusa Tenggara Barat,2022,7-12,99.17
+Nusa Tenggara Timur,2022,7-12,98.59
+Kalimantan Barat,2022,7-12,98.73
+Kalimantan Tengah,2022,7-12,99.2
+Kalimantan Selatan,2022,7-12,99.43
+Kalimantan Timur,2022,7-12,99.57
+Kalimantan Utara,2022,7-12,98.98
+Sulawesi Utara,2022,7-12,99.34
+Sulawesi Tengah,2022,7-12,98.22
+Sulawesi Selatan,2022,7-12,99.43
+Sulawesi Tenggara,2022,7-12,99.05
+Gorontalo,2022,7-12,98.93
+Sulawesi Barat,2022,7-12,98.4
+Maluku,2022,7-12,99.55
+Maluku Utara,2022,7-12,99.13
+Papua Barat,2022,7-12,98.27
+Papua,2022,7-12,84.35
+Aceh,2022,13-15,97.96
+Sumatera Utara,2022,13-15,96.78
+Sumatera Barat,2022,13-15,96.52
+Riau,2022,13-15,95.72
+Jambi,2022,13-15,96.2
+Sumatera Selatan,2022,13-15,95.06
+Bengkulu,2022,13-15,97.73
+Lampung,2022,13-15,95.63
+Kepulauan BANGKA BELITUNG,2022,13-15,93
+Kepulauan RIAU,2022,13-15,99.01
+DKI Jakarta,2022,13-15,97.95
+Jawa Barat,2022,13-15,95.27
+Jawa Tengah,2022,13-15,96.77
+DI Yogyakarta,2022,13-15,99.01
+Jawa Timur,2022,13-15,97.64
+Banten,2022,13-15,96.39
+Bali,2022,13-15,97.85
+Nusa Tenggara Barat,2022,13-15,97.74
+Nusa Tenggara Timur,2022,13-15,94.83
+Kalimantan Barat,2022,13-15,92.64
+Kalimantan Tengah,2022,13-15,94.61
+Kalimantan Selatan,2022,13-15,94.01
+Kalimantan Timur,2022,13-15,98.75
+Kalimantan Utara,2022,13-15,97.03
+Sulawesi Utara,2022,13-15,94.86
+Sulawesi Tengah,2022,13-15,93.02
+Sulawesi Selatan,2022,13-15,93.2
+Sulawesi Tenggara,2022,13-15,94.8
+Gorontalo,2022,13-15,91.83
+Sulawesi Barat,2022,13-15,89.39
+Maluku,2022,13-15,97.69
+Maluku Utara,2022,13-15,97.59
+Papua Barat,2022,13-15,97.37
+Papua,2022,13-15,81.66
+Aceh,2022,16-18,83.1
+Sumatera Utara,2022,16-18,78.66
+Sumatera Barat,2022,16-18,83.71
+Riau,2022,16-18,77.32
+Jambi,2022,16-18,72.53
+Sumatera Selatan,2022,16-18,70.93
+Bengkulu,2022,16-18,79.31
+Lampung,2022,16-18,71.14
+Kepulauan BANGKA BELITUNG,2022,16-18,68.42
+Kepulauan RIAU,2022,16-18,84.54
+DKI Jakarta,2022,16-18,72.1
+Jawa Barat,2022,16-18,68.66
+Jawa Tengah,2022,16-18,70.82
+DI Yogyakarta,2022,16-18,89.95
+Jawa Timur,2022,16-18,73.4
+Banten,2022,16-18,69.22
+Bali,2022,16-18,83.84
+Nusa Tenggara Barat,2022,16-18,77.43
+Nusa Tenggara Timur,2022,16-18,75.55
+Kalimantan Barat,2022,16-18,68.72
+Kalimantan Tengah,2022,16-18,66.32
+Kalimantan Selatan,2022,16-18,69.88
+Kalimantan Timur,2022,16-18,81.43
+Kalimantan Utara,2022,16-18,76.5
+Sulawesi Utara,2022,16-18,74.33
+Sulawesi Tengah,2022,16-18,75.84
+Sulawesi Selatan,2022,16-18,70.81
+Sulawesi Tenggara,2022,16-18,74.53
+Gorontalo,2022,16-18,71.68
+Sulawesi Barat,2022,16-18,70.85
+Maluku,2022,16-18,79.03
+Maluku Utara,2022,16-18,77.7
+Papua Barat,2022,16-18,80.56
+Papua,2022,16-18,65.93
+Aceh,2022,19-24,31.72
+Sumatera Utara,2022,19-24,26.6
+Sumatera Barat,2022,19-24,35.41
+Riau,2022,19-24,28.65
+Jambi,2022,19-24,23.35
+Sumatera Selatan,2022,19-24,18.61
+Bengkulu,2022,19-24,29.42
+Lampung,2022,19-24,20.72
+Kepulauan BANGKA BELITUNG,2022,19-24,17.68
+Kepulauan RIAU,2022,19-24,19.5
+DKI Jakarta,2022,19-24,24.89
+Jawa Barat,2022,19-24,23.99
+Jawa Tengah,2022,19-24,23.76
+DI Yogyakarta,2022,19-24,50.43
+Jawa Timur,2022,19-24,26.21
+Banten,2022,19-24,22.14
+Bali,2022,19-24,30.18
+Nusa Tenggara Barat,2022,19-24,25.64
+Nusa Tenggara Timur,2022,19-24,29.36
+Kalimantan Barat,2022,19-24,24.5
+Kalimantan Tengah,2022,19-24,24.29
+Kalimantan Selatan,2022,19-24,24.52
+Kalimantan Timur,2022,19-24,29.33
+Kalimantan Utara,2022,19-24,25.62
+Sulawesi Utara,2022,19-24,23.43
+Sulawesi Tengah,2022,19-24,27.04
+Sulawesi Selatan,2022,19-24,35.07
+Sulawesi Tenggara,2022,19-24,31.81
+Gorontalo,2022,19-24,30.06
+Sulawesi Barat,2022,19-24,23.43
+Maluku,2022,19-24,40.15
+Maluku Utara,2022,19-24,30.67
+Papua Barat,2022,19-24,30.69
+Papua,2022,19-24,23.58
+Aceh,2023,7-12,99.43
+Sumatera Utara,2023,7-12,99.51
+Sumatera Barat,2023,7-12,99.76
+Riau,2023,7-12,99.65
+Jambi,2023,7-12,99.49
+Sumatera Selatan,2023,7-12,99.41
+Bengkulu,2023,7-12,99.42
+Lampung,2023,7-12,99.61
+Kepulauan BANGKA BELITUNG,2023,7-12,99.51
+Kepulauan RIAU,2023,7-12,99.29
+DKI Jakarta,2023,7-12,99.49
+Jawa Barat,2023,7-12,99.4
+Jawa Tengah,2023,7-12,99.57
+DI Yogyakarta,2023,7-12,99.63
+Jawa Timur,2023,7-12,99.28
+Banten,2023,7-12,99.43
+Bali,2023,7-12,99.61
+Nusa Tenggara Barat,2023,7-12,99.46
+Nusa Tenggara Timur,2023,7-12,98.62
+Kalimantan Barat,2023,7-12,98.81
+Kalimantan Tengah,2023,7-12,99.13
+Kalimantan Selatan,2023,7-12,99.3
+Kalimantan Timur,2023,7-12,99.64
+Kalimantan Utara,2023,7-12,99.22
+Sulawesi Utara,2023,7-12,99.34
+Sulawesi Tengah,2023,7-12,98.34
+Sulawesi Selatan,2023,7-12,99.49
+Sulawesi Tenggara,2023,7-12,99.2
+Gorontalo,2023,7-12,98.69
+Sulawesi Barat,2023,7-12,98.31
+Maluku,2023,7-12,99.59
+Maluku Utara,2023,7-12,99.12
+Papua Barat,2023,7-12,98.41
+Papua,2023,7-12,83.61
+Aceh,2023,13-15,97.72
+Sumatera Utara,2023,13-15,96.76
+Sumatera Barat,2023,13-15,96.79
+Riau,2023,13-15,95.89
+Jambi,2023,13-15,96.01
+Sumatera Selatan,2023,13-15,95.27
+Bengkulu,2023,13-15,97.91
+Lampung,2023,13-15,95.93
+Kepulauan BANGKA BELITUNG,2023,13-15,93.2
+Kepulauan RIAU,2023,13-15,99.07
+DKI Jakarta,2023,13-15,98.17
+Jawa Barat,2023,13-15,95.75
+Jawa Tengah,2023,13-15,97.08
+DI Yogyakarta,2023,13-15,98.88
+Jawa Timur,2023,13-15,97.64
+Banten,2023,13-15,96.65
+Bali,2023,13-15,97.95
+Nusa Tenggara Barat,2023,13-15,97.95
+Nusa Tenggara Timur,2023,13-15,94.89
+Kalimantan Barat,2023,13-15,92.92
+Kalimantan Tengah,2023,13-15,95.21
+Kalimantan Selatan,2023,13-15,94.12
+Kalimantan Timur,2023,13-15,98.71
+Kalimantan Utara,2023,13-15,96.96
+Sulawesi Utara,2023,13-15,95
+Sulawesi Tengah,2023,13-15,93.13
+Sulawesi Selatan,2023,13-15,93.22
+Sulawesi Tenggara,2023,13-15,95
+Gorontalo,2023,13-15,91.85
+Sulawesi Barat,2023,13-15,89.47
+Maluku,2023,13-15,97.97
+Maluku Utara,2023,13-15,97.51
+Papua Barat,2023,13-15,97.42
+Papua,2023,13-15,80.91
+Aceh,2023,16-18,83.41
+Sumatera Utara,2023,16-18,79.25
+Sumatera Barat,2023,16-18,84.33
+Riau,2023,16-18,78.15
+Jambi,2023,16-18,72.46
+Sumatera Selatan,2023,16-18,71.71
+Bengkulu,2023,16-18,79.57
+Lampung,2023,16-18,71.74
+Kepulauan BANGKA BELITUNG,2023,16-18,69.53
+Kepulauan RIAU,2023,16-18,84.97
+DKI Jakarta,2023,16-18,72.5
+Jawa Barat,2023,16-18,68.58
+Jawa Tengah,2023,16-18,70.87
+DI Yogyakarta,2023,16-18,91.17
+Jawa Timur,2023,16-18,74.07
+Banten,2023,16-18,69.64
+Bali,2023,16-18,84.73
+Nusa Tenggara Barat,2023,16-18,77.46
+Nusa Tenggara Timur,2023,16-18,75.93
+Kalimantan Barat,2023,16-18,69.25
+Kalimantan Tengah,2023,16-18,66.32
+Kalimantan Selatan,2023,16-18,69.95
+Kalimantan Timur,2023,16-18,81.5
+Kalimantan Utara,2023,16-18,77.03
+Sulawesi Utara,2023,16-18,74.55
+Sulawesi Tengah,2023,16-18,76.29
+Sulawesi Selatan,2023,16-18,71
+Sulawesi Tenggara,2023,16-18,74.6
+Gorontalo,2023,16-18,71.7
+Sulawesi Barat,2023,16-18,71.57
+Maluku,2023,16-18,79.9
+Maluku Utara,2023,16-18,78.38
+Papua Barat,2023,16-18,80.58
+Papua,2023,16-18,64.15
+Aceh,2023,19-24,33.1
+Sumatera Utara,2023,19-24,28.61
+Sumatera Barat,2023,19-24,38.08
+Riau,2023,19-24,30.07
+Jambi,2023,19-24,23.98
+Sumatera Selatan,2023,19-24,19.79
+Bengkulu,2023,19-24,30.74
+Lampung,2023,19-24,21.66
+Kepulauan BANGKA BELITUNG,2023,19-24,17.59
+Kepulauan RIAU,2023,19-24,20.51
+DKI Jakarta,2023,19-24,26.52
+Jawa Barat,2023,19-24,24.72
+Jawa Tengah,2023,19-24,24.59
+DI Yogyakarta,2023,19-24,51.6
+Jawa Timur,2023,19-24,26.53
+Banten,2023,19-24,23.72
+Bali,2023,19-24,30.92
+Nusa Tenggara Barat,2023,19-24,26.42
+Nusa Tenggara Timur,2023,19-24,30.68
+Kalimantan Barat,2023,19-24,25.08
+Kalimantan Tengah,2023,19-24,23.27
+Kalimantan Selatan,2023,19-24,27.18
+Kalimantan Timur,2023,19-24,32.33
+Kalimantan Utara,2023,19-24,27.63
+Sulawesi Utara,2023,19-24,23.57
+Sulawesi Tengah,2023,19-24,27.58
+Sulawesi Selatan,2023,19-24,34.47
+Sulawesi Tenggara,2023,19-24,31.73
+Gorontalo,2023,19-24,33.2
+Sulawesi Barat,2023,19-24,23.98
+Maluku,2023,19-24,37.41
+Maluku Utara,2023,19-24,28.78
+Papua Barat,2023,19-24,31.15
+Papua,2023,19-24,23.89
