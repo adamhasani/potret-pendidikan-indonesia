@@ -42,7 +42,8 @@ if total:
 # Pemeriksaan data kosong
 with st.expander("Pemeriksaan data kosong"):
     st.dataframe(data.isna().sum().rename("jumlah kosong"))
-    st.write("14 baris tanpa koordinat peta; tetap dihitung, hanya tidak tampil di peta.")
+    st.write("67 baris tanpa koordinat valid (14 kosong, 53 di luar wilayah Indonesia); "
+             "tetap dihitung, hanya tidak tampil di peta.")
 # Grafik
 tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
     ["Per Provinsi", "Per Jenjang", "Negeri vs Swasta", "Peta", "Ketimpangan (BPS)",
@@ -57,8 +58,15 @@ tampil(tab2, px.bar(jumlah("jenjang").reset_index(), x="jenjang", y="jumlah_seko
                     title="Sekolah per Jenjang", labels=label, text_auto=".3s"))
 tampil(tab3, px.pie(jumlah("status").reset_index(), names="status", values="jumlah_sekolah",
                     title="Negeri vs Swasta", labels=label))
-tab4.caption("Titik adalah rata-rata koordinat sekolah per kabupaten/kota × jenjang × status, bukan lokasi tiap sekolah.")
-tab4.map(hasil.dropna(subset=["lintang", "bujur"]).rename(columns={"lintang": "lat", "bujur": "lon"})[["lat", "lon"]])
+tab4.caption("Titik adalah rata-rata koordinat sekolah per kabupaten/kota × jenjang × status, bukan lokasi tiap sekolah. "
+             "Ukuran titik mengikuti jumlah sekolah.")
+peta = hasil[hasil.lintang.between(-11, 6) & hasil.bujur.between(95, 141)]
+fig = px.scatter_map(peta, lat="lintang", lon="bujur", size="jumlah_sekolah", size_max=16, opacity=0.65, color="jenjang",
+                     hover_name="kabupaten_kota", hover_data=["propinsi", "status", "jumlah_sekolah"],
+                     center={"lat": -2.5, "lon": 118}, zoom=4, height=640,
+                     map_style="open-street-map", title="Sebaran Sekolah di Indonesia")
+fig.update_layout(margin=dict(l=0, r=0, t=40, b=0))
+tab4.plotly_chart(fig, width="stretch")
 # Ketimpangan (BPS)
 aps, rls = pd.read_csv("bps_aps.csv"), pd.read_csv("bps_rls.csv")
 def bar_provinsi(df, kolom, judul, nama, tinggi):
