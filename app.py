@@ -58,11 +58,14 @@ tampil(tab2, px.bar(jumlah("jenjang").reset_index(), x="jenjang", y="jumlah_seko
                     title="Sekolah per Jenjang", labels=label, text_auto=".3s"))
 tampil(tab3, px.pie(jumlah("status").reset_index(), names="status", values="jumlah_sekolah",
                     title="Negeri vs Swasta", labels=label))
-tab4.caption("Titik adalah rata-rata koordinat sekolah per kabupaten/kota × jenjang × status, bukan lokasi tiap sekolah. "
-             "Ukuran titik mengikuti jumlah sekolah.")
+tab4.caption("Satu titik per kabupaten/kota; ukuran titik mengikuti total sekolah pada filter terpilih.")
 peta = hasil[hasil.lintang.between(-11, 6) & hasil.bujur.between(95, 141)]
-fig = px.scatter_map(peta, lat="lintang", lon="bujur", size="jumlah_sekolah", size_max=16, opacity=0.65, color="jenjang",
-                     hover_name="kabupaten_kota", hover_data=["propinsi", "status", "jumlah_sekolah"],
+peta = peta.assign(x=peta.lintang * peta.jumlah_sekolah, y=peta.bujur * peta.jumlah_sekolah)
+peta = peta.groupby(["propinsi", "kabupaten_kota"], as_index=False)[["jumlah_sekolah", "x", "y"]].sum()
+peta["lintang"], peta["bujur"] = peta.x / peta.jumlah_sekolah, peta.y / peta.jumlah_sekolah
+fig = px.scatter_map(peta, lat="lintang", lon="bujur", size="jumlah_sekolah", size_max=22, opacity=0.7,
+                     hover_name="kabupaten_kota", hover_data={"propinsi": True, "jumlah_sekolah": ":,",
+                     "lintang": False, "bujur": False}, labels={"propinsi": "Provinsi", "jumlah_sekolah": "Total sekolah"},
                      center={"lat": -2.5, "lon": 118}, zoom=4, height=640,
                      map_style="open-street-map", title="Sebaran Sekolah di Indonesia")
 fig.update_layout(margin=dict(l=0, r=0, t=40, b=0))
