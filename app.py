@@ -5,10 +5,10 @@ st.set_page_config(page_title="Dashboard Sekolah Indonesia", layout="wide")
 st.title("Dashboard Eksplorasi Data Sekolah Indonesia")
 st.caption("Sumber: Kaggle School Dataset IDN (greegtitan), diakses 31 Desember 2026. "
            "Tab Ketimpangan memakai data BPS (Susenas).")
-data = pd.read_csv("data.csv")  # path relatif, satu folder dengan app.py
-angka = lambda n: f"{n:,.0f}".replace(",", ".")  # 215372 -> 215.372
-desimal = lambda n: f"{n:,.2f}".translate(str.maketrans(",.", ".,"))  # 91.17 -> 91,17
-# Filter sidebar: provinsi, jenjang, status + pencarian kabupaten/kota
+data = pd.read_csv("data.csv")
+angka = lambda n: f"{n:,.0f}".replace(",", ".")
+desimal = lambda n: f"{n:,.2f}".translate(str.maketrans(",.", ".,"))
+# Filter
 st.sidebar.header("Filter")
 hasil = data
 for kolom in ["propinsi", "jenjang", "status"]:
@@ -18,19 +18,19 @@ for kolom in ["propinsi", "jenjang", "status"]:
 cari = st.sidebar.text_input("Cari kabupaten/kota", placeholder="mis. Tegal")
 if cari:
     hasil = hasil[hasil.kabupaten_kota.str.contains(cari, case=False, na=False)]
-def jumlah(kolom):  # total sekolah per kategori, terbesar dulu
+def jumlah(kolom):
     return hasil.groupby(kolom).jumlah_sekolah.sum().sort_values(ascending=False)
-# 3 ringkasan angka (mengikuti filter)
+# Ringkasan
 ringkasan = [("Total sekolah", hasil.jumlah_sekolah.sum()),
              ("Jumlah kabupaten/kota", hasil.kabupaten_kota.nunique()),
              ("Jumlah provinsi", hasil.propinsi.nunique())]
 for kolom, (label, nilai) in zip(st.columns(3), ringkasan):
     kolom.metric(label, angka(nilai))
-# Pemeriksaan data kosong (dilipat, tidak menghalangi grafik)
+# Pemeriksaan data kosong
 with st.expander("Pemeriksaan data kosong"):
     st.dataframe(data.isna().sum().rename("jumlah kosong"))
     st.write("14 baris tanpa koordinat peta; tetap dihitung, hanya tidak tampil di peta.")
-# 3 grafik mengikuti filter + peta, dalam tab
+# Grafik
 tab1, tab2, tab3, tab4, tab5 = st.tabs(["Per Provinsi", "Per Jenjang", "Negeri vs Swasta", "Peta", "Ketimpangan (BPS)"])
 label = {"jumlah_sekolah": "Jumlah sekolah", "propinsi": "Provinsi", "jenjang": "Jenjang", "status": "Status"}
 def tampil(tab, fig, tinggi=None, margin=None):
@@ -44,9 +44,9 @@ tampil(tab3, px.pie(jumlah("status").reset_index(), names="status", values="juml
                     title="Negeri vs Swasta", labels=label))
 tab4.caption("Titik adalah rata-rata koordinat sekolah per kabupaten/kota × jenjang × status, bukan lokasi tiap sekolah.")
 tab4.map(hasil.dropna(subset=["lintang", "bujur"]).rename(columns={"lintang": "lat", "bujur": "lon"})[["lat", "lon"]])
-# Tab BPS: APS 2021-2023 (34 provinsi) + RLS 2021-2025 (34 lalu 38 provinsi)
+# Ketimpangan (BPS)
 aps, rls = pd.read_csv("bps_aps.csv"), pd.read_csv("bps_rls.csv")
-def bar_provinsi(df, kolom, judul, nama, tinggi):  # bar horizontal semua provinsi, nilai di ujung bar
+def bar_provinsi(df, kolom, judul, nama, tinggi):
     fig = px.bar(df.sort_values(kolom), x=kolom, y="provinsi", orientation="h", title=judul,
                  labels={kolom: nama, "provinsi": "Provinsi"}, text=df.sort_values(kolom)[kolom].map(desimal))
     fig.update_layout(height=tinggi, margin=dict(l=190), yaxis=dict(tickmode="linear", dtick=1))
@@ -70,12 +70,12 @@ with tab5:
     st.write("Catatan: 2021-2023 mencakup 34 provinsi, 2024-2025 38 provinsi sesudah pemekaran Papua; "
              "lompatan Papua/Papua Barat 2023 ke 2024 adalah perubahan batas wilayah, bukan kenaikan pendidikan. "
              "Rata-rata APS/RLS di sini adalah rata-rata antarprovinsi tanpa bobot penduduk, bukan angka nasional BPS.")
-# Tabel + unduh hasil filter
+# Data hasil filter
 st.subheader("Data hasil filter")
 st.caption(f"{angka(len(hasil))} baris (provinsi × kabupaten/kota × jenjang × status).")
 st.dataframe(hasil.rename(columns={"propinsi": "provinsi"}), width="stretch")
 st.download_button("Unduh hasil filter (CSV)", hasil.to_csv(index=False), "hasil_filter.csv", "text/csv")
-# Kesimpulan: poin 1-3 dihitung dari hasil filter, poin 4-5 dari data BPS nasional
+# Kesimpulan
 st.subheader("Kesimpulan")
 total = hasil.jumlah_sekolah.sum()
 if not total:
