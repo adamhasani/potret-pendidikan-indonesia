@@ -49,7 +49,7 @@ dan menemukan di titik mana anak Indonesia mulai berhenti sekolah.
 - 🎛️ **Filter sidebar** — provinsi, jenjang, dan status negeri/swasta, plus pencarian kabupaten/kota (coba ketik *"Tegal"*).
 - 🔢 **Ringkasan angka langsung** — total sekolah, kabupaten/kota, dan provinsi yang mengikuti filter, dengan format angka Indonesia.
 - 📈 **Grafik interaktif Plotly** — 15 provinsi terbanyak, per jenjang, dan negeri vs swasta; arahkan kursor untuk detailnya.
-- 🗺️ **Peta sebaran sekolah** — titik rata-rata koordinat per kabupaten/kota × jenjang × status.
+- 🗺️ **Peta sebaran sekolah** — satu titik per kabupaten/kota (520 titik), posisinya median koordinat kabupaten/kota itu, ukuran dan totalnya mengikuti filter.
 - ⚖️ **Tab Ketimpangan (BPS)** — APS per provinsi dan kelompok umur, Rata-rata Lama Sekolah per provinsi, serta trennya dari tahun ke tahun.
 - 🧹 **Pemeriksaan data kosong** — hasil cek ditampilkan terbuka di dalam aplikasi, bukan disembunyikan.
 - 💡 **Insight otomatis** — aplikasi menulis sendiri temuan dari filter yang dipilih: provinsi terbanyak, jenjang dominan, status dominan, dan rasio per penduduk tertinggi/terendah.
@@ -114,8 +114,7 @@ potret-pendidikan-indonesia/
 
 ### Catatan kejujuran data
 
-- Kolom koordinat adalah **rata-rata lokasi sekolah** dalam satu kelompok wilayah, bukan titik tiap sekolah.
-- Ada **14 baris tanpa koordinat**; pemeriksaannya ditampilkan di aplikasi.
+- Kolom koordinat adalah **rata-rata lokasi sekolah** dalam satu kelompok wilayah, bukan titik tiap sekolah. Sebagian koordinat baris rusak atau nyasar jauh dari kabupatennya (14 kosong, 53 di luar wilayah Indonesia, sisanya menyimpang di dalam wilayah), jadi titik peta memakai **median koordinat tiap kabupaten/kota** dari baris di dalam wilayah Indonesia agar tidak ikut nyasar; total sekolah tetap dihitung dari semua baris, dan pemeriksaannya ditampilkan di aplikasi.
 - Rata-rata APS/RLS di dashboard adalah **rata-rata antarprovinsi tanpa bobot penduduk**, bukan angka nasional resmi BPS.
 - Jumlah provinsi berubah dari 34 menjadi 38 pada data RLS 2024–2025 karena pemekaran Papua; lompatan nilai Papua/Papua Barat pada 2023→2024 adalah perubahan batas wilayah, bukan kenaikan pendidikan mendadak.
 - Rasio per penduduk memakai **penduduk semua umur tahun 2022** dan batas 34 provinsi lama (sebelum pemekaran Papua), sejajar dengan data sekolah; bukan rasio per anak usia sekolah.
