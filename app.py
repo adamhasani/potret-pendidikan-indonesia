@@ -4,7 +4,7 @@ import streamlit as st
 st.set_page_config(page_title="Dashboard Sekolah Indonesia", layout="wide")
 st.title("Dashboard Eksplorasi Data Sekolah Indonesia")
 st.caption("Sumber: Kaggle School Dataset IDN (greegtitan), diakses 31 Desember 2026. "
-           "Tab Ketimpangan memakai data BPS (Susenas).")
+           "Tab Ketimpangan memakai data BPS (Susenas); rasio memakai penduduk BPS 2022.")
 data = pd.read_csv("data.csv")
 angka = lambda n: f"{n:,.0f}".replace(",", ".")
 desimal = lambda n: f"{n:,.2f}".translate(str.maketrans(",.", ".,"))
@@ -16,22 +16,37 @@ for kolom in ["propinsi", "jenjang", "status"]:
     pilihan = st.sidebar.multiselect(f"Pilih {kolom.replace('propinsi', 'provinsi')}", semua, default=semua)
     hasil = hasil[hasil[kolom].isin(pilihan)]
 cari = st.sidebar.text_input("Cari kabupaten/kota", placeholder="mis. Tegal")
+dasar = hasil
 if cari:
     hasil = hasil[hasil.kabupaten_kota.str.contains(cari, case=False, na=False)]
 def jumlah(kolom):
     return hasil.groupby(kolom).jumlah_sekolah.sum().sort_values(ascending=False)
+penduduk = pd.read_csv("penduduk.csv").set_index("propinsi").penduduk
 # Ringkasan
 ringkasan = [("Total sekolah", hasil.jumlah_sekolah.sum()),
              ("Jumlah kabupaten/kota", hasil.kabupaten_kota.nunique()),
              ("Jumlah provinsi", hasil.propinsi.nunique())]
 for kolom, (label, nilai) in zip(st.columns(3), ringkasan):
     kolom.metric(label, angka(nilai))
+# Insight otomatis
+total = hasil.jumlah_sekolah.sum()
+if total:
+    prov, jenj, stat = jumlah("propinsi"), jumlah("jenjang"), jumlah("status")
+    per_provinsi = dasar[dasar.propinsi.isin(hasil.propinsi.unique())].groupby("propinsi").jumlah_sekolah.sum()
+    rasio = (per_provinsi / penduduk[per_provinsi.index] * 10000).sort_values(ascending=False)
+    persen = lambda n: desimal(n / total * 100)
+    st.info(f"💡 **Insight otomatis** — Sekolah terbanyak di **{prov.index[0]}** ({persen(prov.iloc[0])}% dari filter ini), "
+            f"didominasi jenjang **{jenj.index[0]}** ({persen(jenj.iloc[0])}%) dan status **{stat.index[0]}** ({persen(stat.iloc[0])}%). "
+            f"Per 10.000 penduduk, rasio tertinggi **{rasio.index[0]}** ({desimal(rasio.iloc[0])} sekolah)"
+            + (f", terendah **{rasio.index[-1]}** ({desimal(rasio.iloc[-1])} sekolah)." if len(rasio) > 1 else "."))
 # Pemeriksaan data kosong
 with st.expander("Pemeriksaan data kosong"):
     st.dataframe(data.isna().sum().rename("jumlah kosong"))
     st.write("14 baris tanpa koordinat peta; tetap dihitung, hanya tidak tampil di peta.")
 # Grafik
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["Per Provinsi", "Per Jenjang", "Negeri vs Swasta", "Peta", "Ketimpangan (BPS)"])
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+    ["Per Provinsi", "Per Jenjang", "Negeri vs Swasta", "Peta", "Ketimpangan (BPS)",
+     "Bandingkan Provinsi", "Rasio per Penduduk"])
 label = {"jumlah_sekolah": "Jumlah sekolah", "propinsi": "Provinsi", "jenjang": "Jenjang", "status": "Status"}
 def tampil(tab, fig, tinggi=None, margin=None):
     if tinggi: fig.update_layout(height=tinggi, margin=dict(l=margin))
@@ -70,6 +85,45 @@ with tab5:
     st.write("Catatan: 2021-2023 mencakup 34 provinsi, 2024-2025 38 provinsi sesudah pemekaran Papua; "
              "lompatan Papua/Papua Barat 2023 ke 2024 adalah perubahan batas wilayah, bukan kenaikan pendidikan. "
              "Rata-rata APS/RLS di sini adalah rata-rata antarprovinsi tanpa bobot penduduk, bukan angka nasional BPS.")
+# Bandingkan provinsi
+with tab6:
+    st.caption("Perbandingan memakai data keseluruhan, tidak mengikuti filter sidebar.")
+    semua_provinsi = sorted(data.propinsi.unique())
+    kolom_a, kolom_b = st.columns(2)
+    pilihan = [kolom_a.selectbox("Provinsi A", semua_provinsi, index=semua_provinsi.index("Jawa Barat")),
+               kolom_b.selectbox("Provinsi B", semua_provinsi, index=semua_provinsi.index("Jawa Tengah"))]
+    banding = data[data.propinsi.isin(pilihan)].groupby(["propinsi", "jenjang"]).jumlah_sekolah.sum().reset_index()
+    st.plotly_chart(px.bar(banding, x="jenjang", y="jumlah_sekolah", color="propinsi", barmode="group",
+                           title="Jumlah sekolah per jenjang", labels=label), width="stretch")
+    nama_bps = {"D.I. Yogyakarta": "DI Yogyakarta", "D.K.I. Jakarta": "DKI Jakarta"}
+    aps16 = aps[(aps.tahun == 2023) & (aps.kelompok_umur == "16-18")].set_index("provinsi").aps
+    rls25 = rls[rls.tahun == 2025].set_index("provinsi").rls
+    baris = {}
+    for p in pilihan:
+        d = data[data.propinsi == p]
+        tot = d.jumlah_sekolah.sum()
+        baris[p] = [angka(tot), angka(penduduk[p]), desimal(tot / penduduk[p] * 10000),
+                    desimal(d[d.status == "Negeri"].jumlah_sekolah.sum() / tot * 100) + "%",
+                    desimal(aps16[nama_bps.get(p, p)]) + "%", desimal(rls25[nama_bps.get(p, p)])]
+    st.dataframe(pd.DataFrame(baris, index=["Total sekolah", "Penduduk 2022 (BPS)",
+                 "Sekolah per 10.000 penduduk", "Sekolah negeri", "APS usia 16-18, 2023 (%)",
+                 "Rata-rata lama sekolah 2025 (tahun)"]), width="stretch")
+# Rasio per penduduk
+with tab7:
+    st.caption("Sekolah per 10.000 penduduk — penduduk BPS 2022 (semua umur, 34 provinsi sebelum pemekaran Papua), "
+               "mengikuti filter provinsi/jenjang/status (pencarian kabupaten/kota tidak ikut). "
+               "Provinsi berpenduduk sedikit bisa tampak tinggi walau sekolahnya sedikit.")
+    r = dasar[dasar.propinsi.isin(hasil.propinsi.unique())].groupby("propinsi").jumlah_sekolah.sum().reset_index()
+    if r.empty:
+        st.write("Tidak ada data pada filter yang dipilih.")
+    else:
+        r["rasio"] = r.jumlah_sekolah / r.propinsi.map(penduduk) * 10000
+        r = r.sort_values("rasio")
+        fig = px.bar(r, x="rasio", y="propinsi", orientation="h", title="Sekolah per 10.000 penduduk",
+                     labels={"rasio": "Sekolah per 10.000 penduduk", "propinsi": "Provinsi"}, text=r.rasio.map(desimal))
+        fig.update_layout(height=900, margin=dict(l=170), yaxis=dict(tickmode="linear", dtick=1))
+        fig.update_traces(textposition="outside")
+        st.plotly_chart(fig, width="stretch")
 # Data hasil filter
 st.subheader("Data hasil filter")
 st.caption(f"{angka(len(hasil))} baris (provinsi × kabupaten/kota × jenjang × status).")
@@ -77,12 +131,9 @@ st.dataframe(hasil.rename(columns={"propinsi": "provinsi"}), width="stretch")
 st.download_button("Unduh hasil filter (CSV)", hasil.to_csv(index=False), "hasil_filter.csv", "text/csv")
 # Kesimpulan
 st.subheader("Kesimpulan")
-total = hasil.jumlah_sekolah.sum()
 if not total:
     st.write("Tidak ada data pada filter yang dipilih — longgarkan filter di sidebar untuk melihat kesimpulan.")
 else:
-    persen = lambda n: desimal(n / total * 100)
-    prov, jenj, stat = jumlah("propinsi"), jumlah("jenjang"), jumlah("status")
     st.write(f"1. Pada filter terpilih, sekolah terbanyak di {prov.index[0]} ({angka(prov.iloc[0])} dari "
              f"{angka(total)} sekolah, {persen(prov.iloc[0])}%). "
              f"2. Jenjang terbanyak {jenj.index[0]} ({angka(jenj.iloc[0])}, {persen(jenj.iloc[0])}%). "

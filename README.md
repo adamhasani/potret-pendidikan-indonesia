@@ -52,7 +52,10 @@ dan menemukan di titik mana anak Indonesia mulai berhenti sekolah.
 - 🗺️ **Peta sebaran sekolah** — titik rata-rata koordinat per kabupaten/kota × jenjang × status.
 - ⚖️ **Tab Ketimpangan (BPS)** — APS per provinsi dan kelompok umur, Rata-rata Lama Sekolah per provinsi, serta trennya dari tahun ke tahun.
 - 🧹 **Pemeriksaan data kosong** — hasil cek ditampilkan terbuka di dalam aplikasi, bukan disembunyikan.
-- 💡 **Kesimpulan otomatis** — temuan utama dihitung ulang mengikuti filter yang dipilih.
+- 💡 **Insight otomatis** — aplikasi menulis sendiri temuan dari filter yang dipilih: provinsi terbanyak, jenjang dominan, status dominan, dan rasio per penduduk tertinggi/terendah.
+- 🆚 **Bandingkan dua provinsi** — pilih provinsi A dan B, lihat grafik per jenjang plus tabel total sekolah, penduduk, rasio, persen negeri, APS, dan RLS berdampingan.
+- ⚖️ **Rasio sekolah per penduduk** — sekolah per 10.000 penduduk (BPS 2022), biar provinsi berpenduduk banyak tidak otomatis menang.
+- 📝 **Kesimpulan otomatis** — temuan utama dihitung ulang mengikuti filter yang dipilih.
 - ⬇️ **Unduh hasil filter** — bawa pulang datanya dalam format CSV.
 
 ---
@@ -63,6 +66,8 @@ dan menemukan di titik mana anak Indonesia mulai berhenti sekolah.
 2. Jenjang apa yang jumlah sekolahnya paling banyak?
 3. Bagaimana perbandingan sekolah negeri dan swasta?
 4. Di usia berapa anak Indonesia mulai berhenti sekolah, dan provinsi mana yang tertinggal?
+5. Provinsi mana yang sekolahnya paling banyak per 10.000 penduduk?
+6. Bagaimana perbandingan dua provinsi pilihan pengguna?
 
 ---
 
@@ -87,6 +92,7 @@ potret-pendidikan-indonesia/
 ├── data.csv                # data sekolah teragregasi, 4.823 baris
 ├── bps_aps.csv             # Angka Partisipasi Sekolah BPS, 408 baris
 ├── bps_rls.csv             # Rata-rata Lama Sekolah BPS, 178 baris
+├── penduduk.csv            # penduduk per provinsi BPS 2022, 34 baris
 ├── requirements.txt        # streamlit, pandas, plotly
 ├── assets/                 # screenshot dashboard untuk README ini
 │   ├── dashboard-utama.svg
@@ -103,6 +109,7 @@ potret-pendidikan-indonesia/
 |---|---|---|
 | Sekolah se-Indonesia | [Kaggle — School Dataset IDN](https://www.kaggle.com/datasets/greegtitan/school-dataset-idn) oleh Greg Titan | 215.372 sekolah SD–SMK/SLB, diagregasi menjadi 4.823 baris per provinsi × kabupaten/kota × jenjang × status |
 | Angka Partisipasi Sekolah | [BPS (Susenas)](https://www.bps.go.id/id/statistics-table/2/MzAxIzI=/angka-partisipasi-sekolah-aps-menurut-provinsi.html) | APS per provinsi × kelompok umur 7–12, 13–15, 16–18, 19–24 tahun, 2021–2023 |
+| Penduduk per provinsi | [BPS — Sensus Penduduk 2022](https://sensus.bps.go.id/topik/tabular/sp2022/189/1/1) | Jumlah penduduk 34 provinsi tahun 2022, total 275.773.774 jiwa, untuk rasio sekolah per 10.000 penduduk |
 | Rata-rata Lama Sekolah | [BPS](https://www.bps.go.id/id/statistics-table/2/MTQyOSMy/rata-rata-lama-sekolah-penduduk-umur-15-tahun-ke-atas-menurut-provinsi.html) | RLS penduduk 15 tahun ke atas per provinsi, 2021–2025 |
 
 ### Catatan kejujuran data
@@ -111,6 +118,7 @@ potret-pendidikan-indonesia/
 - Ada **14 baris tanpa koordinat**; pemeriksaannya ditampilkan di aplikasi.
 - Rata-rata APS/RLS di dashboard adalah **rata-rata antarprovinsi tanpa bobot penduduk**, bukan angka nasional resmi BPS.
 - Jumlah provinsi berubah dari 34 menjadi 38 pada data RLS 2024–2025 karena pemekaran Papua; lompatan nilai Papua/Papua Barat pada 2023→2024 adalah perubahan batas wilayah, bukan kenaikan pendidikan mendadak.
+- Rasio per penduduk memakai **penduduk semua umur tahun 2022** dan batas 34 provinsi lama (sebelum pemekaran Papua), sejajar dengan data sekolah; bukan rasio per anak usia sekolah.
 - Seri RLS yang dipakai adalah penduduk **15 tahun ke atas**, bukan RLS IPM usia 25 tahun ke atas.
 
 ---
